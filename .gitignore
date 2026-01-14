@@ -1,0 +1,31 @@
+# C++/CMake
+build/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+
+# VSCode
+.vscode/
+test/
+*.code-workspace
+
+# macOS/Linux
+.DS_Store
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# 前端 node_modules
+frontend/vue-project/node_modules/
+frontend/vue-project/dist/
+frontend/vue-project/.env.local
+
+# 日志
+*.log
+
+# 其他
+*.user
+*.swp
+*.swo
