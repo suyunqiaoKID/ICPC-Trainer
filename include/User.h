@@ -7,10 +7,10 @@
 class User {
 public:
     User() = default;
-    User(const std::string& name, int rating);
-    User(const std::string& name, const std::string& password);
+    User(const std::string& username, int rating);
+    User(const std::string& username, const std::string& password);
 
-    std::string getName() const;
+    std::string getUsername() const;
     int getRating() const;
     void setRating(int newRating);
 
@@ -20,12 +20,17 @@ public:
     void addTrainingRecord(const std::string& record);
     const std::vector<std::string>& getTrainingHistory() const;
 
+    // 新增：训练计划加减分历史
+    void addRatingChangeRecord(const std::string& record);
+    const std::vector<std::string>& getRatingChangeHistory() const;
+
     nlohmann::json toJson() const;
     static User fromJson(const nlohmann::json& j);
 
-    std::string name;
+    std::string username;
     std::string password;
     int rating = 0;
     std::set<std::string> solvedProblems;
     std::vector<std::string> trainingHistory;
+    std::vector<std::string> ratingChangeHistory; // 新增
 };

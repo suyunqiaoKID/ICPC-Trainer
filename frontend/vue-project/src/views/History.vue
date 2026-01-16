@@ -1,10 +1,10 @@
 <!-- filepath: src/views/History.vue -->
 <template>
-  <el-card>
+  <el-card class="history-card" shadow="hover">
     <h2>训练历史上报</h2>
-    <el-form @submit.prevent="reportSolve" label-width="80px">
+    <el-form @submit.prevent="reportSolve" label-width="80px" class="history-form">
       <el-form-item label="用户名">
-        <el-input v-model="name" :disabled="true" />
+        <el-input v-model="name" :disabled="true" size="large" />
       </el-form-item>
       <el-form-item
         label="题号"
@@ -16,6 +16,7 @@
           required
           @keyup.enter="reportSolve"
           :disabled="loading"
+          size="large"
         />
       </el-form-item>
       <el-form-item>
@@ -24,6 +25,7 @@
           @click="reportSolve"
           :disabled="!problemId || !validProblemId || loading"
           :loading="loading"
+          size="large"
         >上报完成</el-button>
       </el-form-item>
     </el-form>
@@ -42,14 +44,16 @@
       style="width: 100%;"
       height="300"
       v-if="history.length"
+      border
+      class="history-table"
     >
       <el-table-column label="题号">
         <template #default="scope">
-          {{ scope.row }}
+          <span class="cf-id">{{ scope.row }}</span>
         </template>
       </el-table-column>
     </el-table>
-    <div v-else style="color: #888; margin-top: 1rem;">暂无训练历史</div>
+    <div v-else class="history-empty">暂无训练历史</div>
   </el-card>
 </template>
 
@@ -121,3 +125,23 @@ const reportSolve = async () => {
   loading.value = false
 }
 </script>
+
+<style scoped>
+.history-card {
+  max-width: 700px;
+  margin: 32px auto 0 auto;
+  padding: 32px 32px 24px 32px;
+}
+.history-form {
+  margin-bottom: 16px;
+}
+.history-empty {
+  color: #888;
+  margin-top: 1rem;
+  text-align: center;
+}
+.cf-id {
+  font-family: 'Consolas', monospace;
+  color: #666;
+}
+</style>

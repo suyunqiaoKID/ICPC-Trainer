@@ -1,5 +1,5 @@
 body {
-  background: #f6f8fa;
+  background: #f4f6fa;
   font-family: 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;
   color: #222;
   margin: 0;
@@ -7,25 +7,29 @@ body {
 }
 
 .el-card {
-  border-radius: 12px;
-  box-shadow: 0 2px 16px 0 rgba(0,0,0,0.06);
+  border-radius: 14px;
+  box-shadow: 0 4px 24px 0 rgba(0,0,0,0.08);
   border: none;
   background: #fff;
+  margin-bottom: 24px;
 }
 
 .el-header {
   background: #fff !important;
   box-shadow: 0 2px 8px #f0f1f2;
   border-bottom: 1px solid #eaeaea;
+  padding: 0 32px !important;
 }
 
 .el-menu {
   background: transparent !important;
   border-bottom: none !important;
+  font-size: 17px;
 }
 
 .el-main {
-  padding: 32px 0 0 0 !important;
+  padding: 40px 0 0 0 !important;
+  min-height: 80vh;
 }
 
 .el-form {
@@ -34,17 +38,21 @@ body {
 
 .el-input, .el-select, .el-input-number {
   border-radius: 8px !important;
+  font-size: 16px;
 }
 
 .el-button {
   border-radius: 8px !important;
   font-weight: 500;
+  font-size: 16px;
+  padding: 8px 24px;
 }
 
 .el-table {
-  border-radius: 8px;
+  border-radius: 10px;
   overflow: hidden;
   background: #fff;
+  font-size: 15px;
 }
 
 .el-table th, .el-table td {
@@ -53,20 +61,40 @@ body {
 
 .el-alert {
   border-radius: 8px;
+  font-size: 15px;
 }
 
 h2, h3 {
   font-weight: 600;
   color: #222;
-  margin-bottom: 16px;
+  margin-bottom: 18px;
+  letter-spacing: 1px;
 }
 
-@media (max-width: 600px) {
+a {
+  color: #409EFF;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+a:hover {
+  color: #1d78c1;
+  text-decoration: underline;
+}
+
+.el-tag {
+  border-radius: 6px !important;
+  font-size: 13px !important;
+}
+
+@media (max-width: 800px) {
   .el-card, .el-table {
     padding: 8px !important;
     font-size: 14px;
   }
   .el-main {
     padding: 8px 0 0 0 !important;
+  }
+  .el-header {
+    padding: 0 8px !important;
   }
 }

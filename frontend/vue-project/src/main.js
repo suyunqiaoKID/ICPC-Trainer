@@ -6,7 +6,6 @@ import ElementPlus from 'element-plus'
 import 'element-plus/dist/index.css'
 import './assets/global.css'
 
-// 必须先初始化 pinia，再用 useUserStore
 const app = createApp(App)
 const pinia = createPinia()
 app.use(pinia)
@@ -17,9 +16,9 @@ app.use(ElementPlus)
 import { useUserStore } from '@/store/userStore'
 router.beforeEach((to, from, next) => {
   const userStore = useUserStore()
-  const publicPages = ['/', '/login', '/register', '/problems']
-  if (!userStore.isLoggedIn && !publicPages.includes(to.path)) {
-    next('/login')
+  const publicPages = ['Home', 'Login', 'Register', 'Problems']
+  if (!userStore.isLoggedIn && !publicPages.includes(to.name)) {
+    next({ name: 'Login' })
   } else {
     next()
   }

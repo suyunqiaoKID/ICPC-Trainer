@@ -29,3 +29,6 @@ frontend/vue-project/.env.local
 *.user
 *.swp
 *.swo
+
+DeepSeek-API-KEY.txt
+target.md

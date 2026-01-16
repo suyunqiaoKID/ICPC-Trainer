@@ -1,21 +1,23 @@
-<!-- filepath: frontend/vue-project/src/views/Register.vue -->
+<!-- filepath: src/views/Register.vue -->
 <template>
-  <div class="register-container">
-    <el-card class="register-card">
+  <div class="register-bg">
+    <el-card class="register-card" shadow="hover">
       <h2>注册账号</h2>
       <el-form :model="form" :rules="rules" ref="registerForm" label-width="80px">
         <el-form-item label="用户名" prop="username">
-          <el-input v-model="form.username" autocomplete="off" />
+          <el-input v-model="form.username" autocomplete="off" size="large" />
         </el-form-item>
         <el-form-item label="密码" prop="password">
-          <el-input v-model="form.password" type="password" autocomplete="off" />
+          <el-input v-model="form.password" type="password" autocomplete="off" size="large" />
         </el-form-item>
         <el-form-item label="确认密码" prop="confirmPassword">
-          <el-input v-model="form.confirmPassword" type="password" autocomplete="off" />
+          <el-input v-model="form.confirmPassword" type="password" autocomplete="off" size="large" />
         </el-form-item>
         <el-form-item>
-          <el-button type="primary" @click="onRegister" :loading="loading">注册</el-button>
-          <el-button @click="goLogin" type="text">已有账号？去登录</el-button>
+          <el-button type="primary" @click="onRegister" :loading="loading" size="large" style="width:100%;">注册</el-button>
+        </el-form-item>
+        <el-form-item>
+          <el-button @click="goLogin" type="text" style="width:100%;">已有账号？去登录</el-button>
         </el-form-item>
       </el-form>
     </el-card>
@@ -62,7 +64,6 @@ const rules = {
 }
 
 onMounted(() => {
-  // 已登录则自动跳转到首页
   if (userStore.isLoggedIn) {
     router.replace({ name: 'Home' })
   }
@@ -74,7 +75,7 @@ const onRegister = () => {
     loading.value = true
     try {
       const res = await register(form.value.username, form.value.password)
-      if (res.code === 0) {
+      if (res.status == "ok") {
         ElMessage.success('注册成功，请登录')
         router.push({ name: 'Login' })
       } else {
@@ -94,14 +95,24 @@ const goLogin = () => {
 </script>
 
 <style scoped>
-.register-container {
+.register-bg {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #e3f0ff 60%, #f8fbff 100%);
   display: flex;
-  justify-content: center;
   align-items: center;
-  height: 80vh;
+  justify-content: center;
 }
 .register-card {
-  width: 400px;
-  padding: 32px 24px 24px 24px;
+  width: 420px;
+  padding: 32px 28px 24px 28px;
+  border-radius: 16px;
+  box-shadow: 0 4px 32px 0 #b3d8ff33;
+}
+h2 {
+  text-align: center;
+  margin-bottom: 24px;
+  color: #409EFF;
+  font-weight: bold;
+  letter-spacing: 1px;
 }
 </style>

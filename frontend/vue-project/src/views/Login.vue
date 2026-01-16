@@ -1,20 +1,22 @@
 <!-- filepath: src/views/Login.vue -->
 <template>
-  <el-card>
-    <h2>登录</h2>
-    <el-form @submit.prevent="login">
-      <el-form-item>
-        <el-input v-model="name" placeholder="用户名" required />
-      </el-form-item>
-      <el-form-item>
-        <el-input v-model="password" type="password" placeholder="密码" required />
-      </el-form-item>
-      <el-form-item>
-        <el-button type="primary" @click="login">登录</el-button>
-      </el-form-item>
-    </el-form>
-    <el-alert v-if="msg" :title="msg" type="info" show-icon />
-  </el-card>
+  <div class="login-bg">
+    <el-card class="login-card" shadow="hover">
+      <h2>登录账号</h2>
+      <el-form @submit.prevent="login">
+        <el-form-item>
+          <el-input v-model="name" placeholder="用户名" size="large" clearable />
+        </el-form-item>
+        <el-form-item>
+          <el-input v-model="password" type="password" placeholder="密码" size="large" clearable />
+        </el-form-item>
+        <el-form-item>
+          <el-button type="primary" @click="login" size="large" style="width:100%;">登录</el-button>
+        </el-form-item>
+      </el-form>
+      <el-alert v-if="msg" :title="msg" type="info" show-icon style="margin-top: 8px;" />
+    </el-card>
+  </div>
 </template>
 
 <script setup>
@@ -52,3 +54,26 @@ const login = async () => {
   }
 }
 </script>
+
+<style scoped>
+.login-bg {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #e3f0ff 60%, #f8fbff 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.login-card {
+  width: 380px;
+  padding: 32px 28px 24px 28px;
+  border-radius: 16px;
+  box-shadow: 0 4px 32px 0 #b3d8ff33;
+}
+h2 {
+  text-align: center;
+  margin-bottom: 24px;
+  color: #409EFF;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+</style>

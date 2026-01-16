@@ -55,7 +55,7 @@ void ProblemManager::loadFromFile(const std::string& filename) {
 
 nlohmann::json ProblemManager::getProblems(const nlohmann::json& filter) const {
     int minRating = filter.value("minRating", 0);
-    int maxRating = filter.value("maxRating", 10000);
+    int maxRating = filter.value("maxRating", 5000);
     std::string tag = filter.value("tag", "");
     nlohmann::json result = nlohmann::json::array();
     for (const auto& p : problems) {
@@ -66,4 +66,8 @@ nlohmann::json ProblemManager::getProblems(const nlohmann::json& filter) const {
         }
     }
     return result;
+}
+
+void ProblemManager::setProblems(const std::vector<Problem>& problems) {
+    this->problems = problems;
 }
